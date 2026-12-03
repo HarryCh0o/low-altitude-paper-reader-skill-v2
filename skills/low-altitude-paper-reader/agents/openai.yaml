@@ -1,0 +1,4 @@
+interface:
+  display_name: "低空论文阅读助手"
+  short_description: "中文精读低空论文，完整中译摘要，核查实验与数据并给出批判性评价"
+  default_prompt: "用 $low-altitude-paper-reader 精读我提供的论文，先完整中译摘要，再解释研究问题、方法、创新和证据边界。"
