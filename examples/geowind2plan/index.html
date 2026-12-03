@@ -1,0 +1,1587 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GeoWind2Plan 两轮论文阅读对话，附可操作的风场、能耗与数据划分图表。">
+  <title>low-altitude-paper-reader-skill</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conversation">跳到对话</a>
+  <header class="top" id="page-top">
+    <div class="top-inner">
+      <a class="wordmark" href="#conversation">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 3v-3H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"></path>
+          <path d="M7.5 9.5h9m-9 3.5h6"></path>
+        </svg>
+        low-altitude-paper-reader-skill
+      </a>
+      <a class="paper-link" href="https://arxiv.org/abs/2609.36056v2">arXiv 论文</a>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="rail" aria-label="对话导航">
+      <div class="rail-inner">
+        <nav aria-label="对话轮次">
+          <a class="turn-link" href="#first-turn">首轮提示词</a>
+          <a class="turn-link" href="#follow-up">不懂就问</a>
+        </nav>
+        <details class="chapter-menu" open>
+          <summary>首轮精读目录</summary>
+          <ol><li><a href="#chapter-1">论文基本信息</a></li><li><a href="#chapter-2">摘要中文翻译</a></li><li><a href="#chapter-3">文章结构</a></li><li><a href="#chapter-4">研究问题</a></li><li><a href="#chapter-5">问题来源</a></li><li><a href="#chapter-6">难点与方法</a></li><li><a href="#chapter-7">数据与代码</a></li><li><a href="#chapter-8">实验结果</a></li><li><a href="#chapter-9">创新点</a></li><li><a href="#chapter-10">批判性评价</a></li><li><a href="#chapter-11">研究延伸</a></li><li><a href="#chapter-12">精读顺序</a></li><li><a href="#chapter-13">综合评价</a></li></ol>
+        </details>
+      </div>
+    </aside>
+    <main id="conversation" tabindex="-1">
+      <header class="intro">
+        <h1>使用示例 · GeoWind2Plan</h1>
+        <p>Mission-Time 3D Urban Wind Prediction for Energy-Efficient UAV Planning</p>
+      </header>
+
+      <section class="turn" id="first-turn" aria-labelledby="first-heading">
+        <h2 class="turn-title" id="first-heading">首轮提示词</h2>
+        <div class="prompt">
+          <span class="prompt-author">User</span>
+          <div class="bubble">
+            <p id="first-prompt">请用 <code>$low-altitude-paper-reader</code> ，帮我阅读这篇文章GeoWind2Plan: Mission-Time 3D Urban Wind Prediction for Energy-Efficient UAV Planning。</p>
+          </div>
+          <button class="copy-prompt" type="button" data-copy="#first-prompt" hidden>复制提示词</button>
+        </div>
+        <div class="answer-label"><span class="answer-mark" aria-hidden="true"></span>Agent</div>
+        <article class="answer" aria-label="首轮完整回答">
+          <h2>GeoWind2Plan 论文精读</h2>
+<p>这篇文章与低空无人机运行优化的研究方向非常契合。它将<strong>城市三维风场预测、无人机能耗建模与路径优化</strong>结合起来，重点解决传统风场仿真耗时过长、无法支持无人机实时任务规划的问题。</p>
+<p>尤其值得关注的是，作者并不单纯追求风场预测精度，而是强调预测结果能否真正改善下游优化决策。这属于典型的 Predict-then-Optimize（先预测、后优化）研究思路。</p>
+<h3 id="chapter-1">一、论文基本信息</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>英文题目</td>
+<td>GeoWind2Plan: Mission-Time 3D Urban Wind Prediction for Energy-Efficient UAV Planning</td>
+</tr>
+<tr>
+<td>中文题目</td>
+<td>GeoWind2Plan：面向无人机节能规划的任务时尺度城市三维风场预测</td>
+</tr>
+<tr>
+<td>第一作者</td>
+<td>Shaoxiang Qin</td>
+</tr>
+<tr>
+<td>作者单位</td>
+<td>田纳西大学、康考迪亚大学、麦吉尔大学、MBZUAI、加州理工学院</td>
+</tr>
+<tr>
+<td>首次公开日期</td>
+<td>2026年9月28日</td>
+</tr>
+<tr>
+<td>最新修订版本</td>
+<td>2026年11月7日，v2</td>
+</tr>
+<tr>
+<td>论文类型</td>
+<td>研究型论文、方法型论文</td>
+</tr>
+<tr>
+<td>核心研究方向</td>
+<td>神经算子、城市三维风场预测、无人机能耗优化、路径规划</td>
+</tr>
+<tr>
+<td>arXiv编号</td>
+<td>2609.36056</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>论文及相关资源：</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2609.36056">arXiv 论文原文</a></li>
+<li><a href="https://arxiv.org/pdf/2609.36056">PDF 全文</a></li>
+<li><a href="https://github.com/DUAL-Xiao/GeoWind2Plan/">GitHub 代码与数据集</a></li>
+<li><a href="https://geowind2plan.com/">项目演示网站</a></li>
+</ul>
+<p>目前已确认该论文存在公开预印本。第三方论文平台将其标注为 NeurIPS 2026 Spotlight，正式录用信息还需进一步核实。 <a href="https://arxiv.org/abs/2609.36056v2">arXiv</a></p>
+<p>补充核实：NeurIPS 官方会议目录已经收录该论文，作者所在实验室及作者主页均确认其被 <strong>NeurIPS 2026 录用为 Spotlight（重点展示论文）</strong>。因此，这是一篇人工智能领域顶级会议论文，而非 SCI 期刊论文。 <a href="https://neurips.cc/Downloads/2026">NeurIPS 官方会议目录</a></p>
+<h3 id="chapter-2">二、Abstract 原文摘要中文翻译</h3>
+<p>在城市低空飞行中，建筑物会将背景风重塑为空间变化的三维气流，使无人机（UAV）的能耗不仅取决于路径长度，还取决于其沿途所受到的局部风场影响。然而，在需要进行任务规划时，能够解析建筑物影响的风场信息通常难以获得。</p>
+<p>计算流体力学（Computational Fluid Dynamics，CFD）能够生成高保真的城市风场，但每次仿真均对应于固定的来流边界条件，并且可能耗费数小时甚至数天，这与通常持续数分钟至数十分钟的城市无人机任务并不相适应。</p>
+<p>本文提出 GeoWind2Plan，一个面向任务时尺度三维城市风场预测与无人机节能规划的“几何—风场—规划”框架。仅需给定背景风矢量、三维建筑几何信息以及任务的起点和终点，GeoWind2Plan 即可将建筑几何信息转换至参考风向坐标系，利用局部化的几何条件神经算子预测与任务相关的三维风场子块，并将其拼接为可查询的局部风场，随后利用具有物理基础的无人机能耗模型，优化可行的三维路径和速度剖面。</p>
+<p>GeoWind2Plan 并不追求对 CFD 风场的完美重构，而是面向能够支持决策的风场预测：利用预测风场进行轨迹规划，并在高保真 CFD 风场下评估所得轨迹。</p>
+<p>在未参与训练的城市区域、不同风速以及不同任务相对风向条件下，GeoWind2Plan 能够在约 3 秒内完成局部航行走廊的风场推断，而 CFD 则需要约 8 小时。</p>
+<p>在 CFD 风场评估下，与不考虑风场的规划方法相比，GeoWind2Plan 所规划的轨迹在顺风、逆风及侧风任务中的能耗分别降低了 6.9%、12.7% 和 4.5%，分别实现了 CFD 参考规划节能收益的 87.9%、85.7% 和 75.0%。</p>
+<p>上述结果表明，快速、局部走廊化的三维城市风场预测能够使任务执行时的风场感知型无人机节能规划具有实际可行性。 <a href="https://arxiv.org/html/2609.36056v2">原文 Abstract</a></p>
+<h3 id="chapter-3">三、文章整体结构</h3>
+<p>正文篇幅相对紧凑，大量技术细节被放在 Appendix 中。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>章节</th>
+<th>主要内容</th>
+<th>阅读重要性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Introduction</td>
+<td>研究背景、文献缺口、研究贡献</td>
+<td>高</td>
+</tr>
+<tr>
+<td>2.1 Problem Setup</td>
+<td>问题描述及整体建模框架</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>2.2 Neural Operator</td>
+<td>三维风场预测、风向和风速适应</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>2.3 UAV Energy Model</td>
+<td>考虑三维风场的无人机能耗模型</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>2.4 Trajectory Optimization</td>
+<td>RRT与连续非线性轨迹优化</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>3.1 Experimental Setup</td>
+<td>实验设置及对比方法</td>
+<td>高</td>
+</tr>
+<tr>
+<td>3.2 Energy Evaluation</td>
+<td>节能效果分析</td>
+<td>高</td>
+</tr>
+<tr>
+<td>3.3 Trajectory Adaptation</td>
+<td>无人机如何调整高度、速度和路径</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>3.4 Corridor Localization</td>
+<td>局部风场预测的效率分析</td>
+<td>高</td>
+</tr>
+<tr>
+<td>4 Conclusion</td>
+<td>研究结论</td>
+<td>一般</td>
+</tr>
+<tr>
+<td>Appendix D</td>
+<td>神经算子与风场预测细节</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>Appendix E</td>
+<td>能耗模型推导</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>Appendix H</td>
+<td>风向旋转和风速缩放的物理依据</td>
+<td>很高</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-4">四、这篇文章究竟研究了什么问题？</h3>
+<h4>4.1 问题描述</h4>
+<p>假设城市中存在一架执行物流配送任务的多旋翼无人机，需要从起点 A 飞往终点 B。</p>
+<p>已知：</p>
+<ul>
+<li>城市建筑物的三维几何结构；</li>
+<li>起飞前获得的背景风速和风向；</li>
+<li>无人机的起点和终点；</li>
+<li>无人机的物理性能及飞行限制。</li>
+</ul>
+<p>但不知道城市内部每个空间位置的具体风速和风向。</p>
+<p>作者希望同时确定无人机的三维飞行路径、飞行高度、飞行速度和飞行时间，使整段任务的飞行能耗最小。</p>
+<figure class="widget" id="scene"><svg aria-label="建筑分布中的起终点直线及考虑局部风场的绕行路径" class="diagram" role="img" viewbox="0 0 500 160">
+<g class="buildings"><rect height="60" width="73" x="105" y="32"></rect><rect height="56" width="80" x="226" y="63"></rect><rect height="61" width="59" x="346" y="29"></rect></g>
+<path class="baseline" d="M30 104L465 72"></path>
+<path class="route" d="M30 104C137 133 188 146 259 138S389 122 465 72"></path>
+<circle cx="30" cy="104" fill="currentColor" r="5"></circle><circle cx="465" cy="72" fill="currentColor" r="5"></circle>
+<text x="16" y="95">A</text><text x="475" y="76">B</text>
+</svg><div class="legend"><span><i aria-hidden="true" class="swatch building-key"></i>建筑物</span><span><i aria-hidden="true" class="swatch line-key"></i>起终点直线</span><span><i aria-hidden="true" class="swatch green"></i>考虑局部风场的路径</span></div><figcaption>研究场景示意图（自行绘制，非论文原图；仅展示水平投影）</figcaption></figure>
+<p>这里的核心矛盾是：<strong>最短路径并不一定是能耗最低的路径。</strong></p>
+<p>无人机沿最短路径飞行时可能受到持续逆风。稍微绕行，通过建筑物背后的低风速区域，或者利用有利的顺风气流，反而可能降低整体能耗。</p>
+<h4>4.2 它与传统无人机路径规划有什么区别？</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>对比维度</th>
+<th>传统路径规划</th>
+<th>GeoWind2Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优化目标</td>
+<td>距离或时间最短</td>
+<td>飞行能耗最小</td>
+</tr>
+<tr>
+<td>风场</td>
+<td>无风或均匀风</td>
+<td>空间非均匀三维风场</td>
+</tr>
+<tr>
+<td>飞行高度</td>
+<td>通常固定</td>
+<td>可优化</td>
+</tr>
+<tr>
+<td>飞行速度</td>
+<td>通常固定</td>
+<td>可优化</td>
+</tr>
+<tr>
+<td>风场获取</td>
+<td>预先给定</td>
+<td>根据建筑和背景风预测</td>
+</tr>
+<tr>
+<td>路径空间</td>
+<td>常采用离散网络</td>
+<td>连续三维空间</td>
+</tr>
+<tr>
+<td>研究对象</td>
+<td>单纯路径优化</td>
+<td>风场预测与轨迹优化结合</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意，这里与传统路径规划的对比是对常见简化模型的概括，并不意味着所有已有研究都采用固定高度或固定速度。</p>
+<h3 id="chapter-5">五、作者是如何发现这个问题的？</h3>
+<p>作者在 Introduction 中提出了三个具有实际意义的研究缺口。</p>
+<h4>5.1 现有研究对城市风场的描述过于简单</h4>
+<p>很多无人机路径规划研究直接假设整个研究区域具有相同风速和风向，或者只考虑风速随高度变化的规律。</p>
+<p>但真实城市风场具有明显的空间异质性。</p>
+<figure class="widget" id="wind-comparison"><div class="pair"><div><h5>均匀风场假设</h5><svg aria-label="流线平行通过，忽略建筑影响" class="diagram" role="img" viewbox="0 0 240 110">
+<path class="flow" d="M16 25H219l-10 -6m10 6-10 6M16 55H219l-10 -6m10 6-10 6M16 85H219l-10 -6m10 6-10 6"></path>
+</svg><p>忽略建筑物对风速、风向的改变。</p></div><div><h5>建筑物影响下的局部风场</h5><svg aria-label="气流绕过建筑物，后方形成尾流" class="diagram" role="img" viewbox="0 0 240 110">
+<rect class="buildings" height="34" width="46" x="99" y="38"></rect>
+<path class="flow" d="M16 20Q102 12 153 23T219 20l-10 -6m10 6-10 6M16 55Q84 58 96 31T162 41 219 53l-10 -6m10 6-10 6M16 87Q92 105 151 84T219 87l-10 -6m10 6-10 6M152 67q13 -10 22 0t21 0"></path>
+</svg><p>存在绕流、尾流、遮挡及局部加速。</p></div></div><figcaption>风场差异示意，非实际 CFD 计算结果。</figcaption></figure>
+<p>因此，宏观气象数据给出的 4 m/s 背景风，不能直接认为是无人机在城市任意位置受到的实际风速。</p>
+<h4>5.2 CFD 可以解决精度问题，但无法满足计算效率要求</h4>
+<p>CFD 的优势在于能够利用流体力学方程计算复杂建筑环境中的气流。</p>
+<p>但对于不同的背景风条件，通常需要重新求解相应的边界条件问题。</p>
+<p>例如，上午吹东风，下午吹北风，即使城市建筑物完全没有变化，其三维风场也需要更新。</p>
+<p>论文中的一个典型城市区域 CFD 仿真耗时约 8 小时。而无人机任务可能几分钟就需要出发。</p>
+<h4>5.3 风场预测精度高，不代表优化效果一定好</h4>
+<p>这是我认为作者在研究问题层面最值得借鉴的地方。</p>
+<p>假设两个风场预测模型：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标（假设示例）</th>
+<th>模型 A</th>
+<th>模型 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全区域风速预测 RMSE</td>
+<td>0.3 m/s</td>
+<td>0.5 m/s</td>
+</tr>
+<tr>
+<td>规划得到的实际飞行能耗</td>
+<td>105 Wh</td>
+<td>98 Wh</td>
+</tr>
+</tbody>
+</table></div>
+<p>模型 A 的预测精度更高，但模型 B 所产生的决策更好。</p>
+<p>原因可能是模型 B 在无人机真正经过的区域预测得更加准确，或者更好地保留了影响路径选择的关键风场结构。</p>
+<p>作者因此将评价重点从单纯的预测误差延伸至下游轨迹的实际节能效果。</p>
+<h3 id="chapter-6">六、研究这个问题遇到了什么困难，作者如何解决？</h3>
+<p>这是整篇论文最核心的部分。作者实际上将问题拆分成了四个技术模块。</p>
+<figure class="widget" id="pipeline"><ol class="steps flow-order"><li><strong>输入数据</strong><span>三维建筑几何 + 背景风速风向 + 起终点</span></li><li><strong>模块一：风场预测</strong><span>风向坐标转换 · FNO神经算子 · 风速缩放</span></li><li><strong>模块二：局部风场构建</strong><span>任务走廊提取 · 子块预测 · 风场拼接与插值</span></li><li><strong>模块三：无人机能耗模型</strong><span>相对空速 · 空气阻力 · 推力 · 旋翼功率</span></li><li><strong>模块四：连续三维轨迹优化</strong><span>RRT生成初始路径 · 非线性规划优化</span></li><li><strong>输出：节能飞行轨迹</strong><span>三维路径 + 速度 + 高度 + 飞行时间</span></li><li><strong>离线验证：高保真CFD风场</strong><span>检验预测驱动的优化结果是否真正节能</span></li></ol></figure>
+<p>根据原文 Figure 1 整理的技术路线</p>
+<h4>6.1 困难一：如何仅根据建筑物预测城市三维风场？</h4>
+<p>作者采用了 FNO（Fourier Neural Operator，傅里叶神经算子）。</p>
+<h5>（1）FNO 到底是做什么的？</h5>
+<p>你可以将它理解成一个 CFD 的代理模型（Surrogate Model）。</p>
+<p>普通机器学习模型往往是输入若干特征，预测一个数值。而神经算子学习的是一个空间场到另一个空间场之间的映射。</p>
+<p>在这篇论文中：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>F</mi><mi>φ</mi></msub><mo>:</mo><mi>ℋ</mi><mo>(</mo><mi>𝒢</mi><mo>)</mo><mo>→</mo><mover accent="true"><mi>𝐰</mi><mo>^</mo></mover><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">F_\phi:\mathcal H(\mathcal G)\rightarrow
+\widehat{\boldsymbol w}(x,y,z)</annotation></semantics></math></div>
+<p>即输入建筑物的空间几何特征，输出三维空间各位置的风速矢量。</p>
+<figure class="widget" id="fno">
+<svg aria-label="建筑几何场经 FNO 变换成为三维风速场" class="diagram" role="img" viewbox="0 0 510 126">
+<g class="buildings"><rect height="49" width="31" x="37" y="33"></rect><rect height="30" width="24" x="82" y="58"></rect><rect height="47" width="34" x="121" y="32"></rect></g>
+<path class="baseline" d="M173 62h144m-9 -6 9 6-9 6"></path><text text-anchor="middle" x="247" y="51">FNO</text>
+<path class="flow" d="M325 36q29 -11 62 0t87 0l-8 -5m8 5-8 5M325 61q42 -16 74 4t75 -4l-8 -5m8 5-8 5M325 86q43 15 80 -4t69 4l-8 -5m8 5-8 5"></path>
+</svg><ol class="steps flow-order"><li><strong>输入：建筑几何场</strong><span>建筑位置、高度、距离等</span></li><li><strong>FNO 学习从几何场到速度场的映射</strong></li><li><strong>输出：三维风速场</strong><span>每个空间位置的 u、v、w</span></li></ol></figure>
+<p>原理示意，非实际预测数据</p>
+<h5>（2）作者具体使用了哪些建筑特征？</h5>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>中文含义</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupancy</td>
+<td>空间占用信息</td>
+<td>判断当前位置是建筑物还是自由空间</td>
+</tr>
+<tr>
+<td>SDF</td>
+<td>符号距离函数</td>
+<td>表示距离最近建筑表面的距离</td>
+</tr>
+<tr>
+<td>MDDF</td>
+<td>多方向距离特征</td>
+<td>描述各方向的建筑物遮挡情况</td>
+</tr>
+<tr>
+<td>Coordinates</td>
+<td>空间坐标</td>
+<td>提供空间位置信息</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中，MDDF 特征很有价值。仅知道某个位置距离最近建筑物 20 m，并不足以判断该位置受到的风场影响，还需要知道建筑物位于上风向还是下风向。</p>
+<p>作者通过多个方向的距离特征表达这种几何关系。</p>
+<h4>6.2 困难二：如何适应不同的风速和风向？</h4>
+<p>这是本文在风场预测部分最值得关注的创新。</p>
+<p>如果直接采用机器学习，一个常规思路是为每一种建筑布局、每一种风速和每一种风向生成 CFD 训练数据。</p>
+<p>例如，假设有：</p>
+<ul>
+<li>30 个城市区域；</li>
+<li>36 种背景风向；</li>
+<li>10 种背景风速。</li>
+</ul>
+<p>那么完整组合就需要 10,800 组 CFD 仿真数据，计算成本会非常高。</p>
+<p>作者没有采用这种方式，而是利用两种物理性质降低训练数据需求。</p>
+<h5>（1）风向适应：旋转建筑坐标系</h5>
+<p>假设模型训练时使用的背景风始终沿 X 轴正方向。</p>
+<p>当实际风向改变时，作者并不重新训练模型，而是旋转建筑物坐标，使实际来流方向与参考风向一致。</p>
+<figure class="widget" id="yaw"><div class="widget-controls"><div><div class="range-label"><label for="wind-angle">实际来流角度</label><output for="wind-angle" id="angle-value">180°</output></div><input id="wind-angle" max="360" min="0" step="1" type="range" value="180"/><div aria-hidden="true" class="ticks"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div></div></div><div class="pair"><div><h5>原始城市坐标系</h5><svg aria-label="建筑不变，旋转来流箭头" class="diagram" role="img" viewbox="0 0 160 120">
+<g class="buildings"><rect height="30" width="18" x="60" y="43"></rect><rect height="13" width="19" x="91" y="54"></rect></g>
+<path class="flow" d="M27 60h101l-9 -6m9 6-9 6" id="city-arrow"></path>
+</svg><p id="city-wind">建筑不变，来流角度为 180°</p></div><div><h5>参考风向坐标系</h5><svg aria-label="来流固定，旋转建筑" class="diagram" role="img" viewbox="0 0 160 120">
+<g class="buildings" id="reference-buildings"><rect height="30" width="18" x="60" y="43"></rect><rect height="13" width="19" x="91" y="54"></rect></g>
+<path class="flow" d="M27 60h101l-9 -6m9 6-9 6"></path>
+</svg><p>来流固定为0°，旋转建筑</p></div></div><figcaption>拖动滑块理解作者的风向转换思路。示意图不涉及实际流体计算。</figcaption></figure>
+<p>随后，在参考坐标系中预测风场，再将预测得到的风速矢量转换回原始城市坐标系。</p>
+<p>这种性质在文章中被称为 Yaw Covariance，即偏航旋转协变性。</p>
+<p>它有流体力学方程作为理论基础，但要求相应的边界条件满足旋转变换条件。</p>
+<h5>（2）风速适应：平均风场比例缩放</h5>
+<p>作者使用的参考训练风速为 4 m/s（10 m 参考高度处）。</p>
+<p>对于其他背景风速，采用近似关系：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mover accent="true"><mi>𝐰</mi><mo>^</mo></mover><mi>U</mi></msub><mo>(</mo><mi>𝐱</mi><mo>)</mo><mo>≈</mo><mfrac><mi>U</mi><msub><mi>U</mi><mtext>ref</mtext></msub></mfrac><msub><mover accent="true"><mi>𝐰</mi><mo>^</mo></mover><mtext>ref</mtext></msub><mo>(</mo><mi>𝐱</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">\widehat{\boldsymbol w}_{U}(\boldsymbol x)
+\approx
+\frac{U}{U_{\mathrm{ref}}}
+\widehat{\boldsymbol w}_{\mathrm{ref}}(\boldsymbol x)</annotation></semantics></math></div>
+<figure class="widget" id="wind-speed"><div class="widget-controls"><div><div class="range-label"><label for="wind-speed-slider">实际背景风速</label><output for="wind-speed-slider" id="speed-value">8.0 m/s</output></div><input id="wind-speed-slider" max="8" min="2" step="0.1" type="range" value="8"/><div aria-hidden="true" class="ticks"><span>2 m/s</span><span>4 m/s</span><span>8 m/s</span></div></div></div><p class="caption" id="scale-result">参考背景风速：4 m/s · 缩放系数：2.00</p><div class="stat-grid"><div class="stat"><span>建筑遮挡区域</span><output for="wind-speed-slider" id="sheltered">3.00 m/s</output><small>参考风场局部风速：1.5 m/s</small></div><div class="stat"><span>开阔区域</span><output for="wind-speed-slider" id="open-field">8.00 m/s</output><small>参考风场局部风速：4 m/s</small></div><div class="stat"><span>局部加速区域</span><output for="wind-speed-slider" id="accelerated">11.00 m/s</output><small>参考风场局部风速：5.5 m/s</small></div></div><figcaption>交互数值为便于理解而设置的假设示例，不是论文实测值。</figcaption></figure>
+<p>需要注意，这种缩放并不是说 Navier–Stokes 方程是线性的，而是作者认为在特定的高雷诺数、中性大气条件下，归一化的平均风场结构不会随背景风速发生剧烈变化。</p>
+<p><strong>我认为风向旋转比风速比例缩放具有更强的理论依据。</strong> 后者属于物理近似，其有效范围必须通过实验加以验证。 <a href="https://arxiv.org/html/2609.36056v2">原文附录 H</a></p>
+<h4>6.3 困难三：如何进一步降低风场预测时间？</h4>
+<p>作者认为，无人机从 A 飞往 B，不需要知道整个城市的所有风场信息。</p>
+<p>因此，作者只预测起终点附近的航行走廊。</p>
+<p>设起终点水平距离为 <math><semantics><mrow><msub><mi>d</mi><mtext>sg</mtext></msub></mrow><annotation encoding="application/x-tex">d_{sg}</annotation></semantics></math>，走廊相对宽度为 <math><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math>，则走廊总宽度为：</p>
+<div class="equation"><math display="block"><semantics><mrow><mi>W</mi><mo>=</mo><mi>r</mi><msub><mi>d</mi><mtext>sg</mtext></msub></mrow><annotation encoding="application/x-tex">W=r\,d_{sg}</annotation></semantics></math></div>
+<figure class="widget" id="corridor"><fieldset class="options"><legend>走廊宽度</legend><label><input name="corridor-width" type="radio" value="full"/>全区域</label><label><input name="corridor-width" type="radio" value="half"/>50%</label><label><input checked="" name="corridor-width" type="radio" value="fifth"/>20%</label><label><input name="corridor-width" type="radio" value="tenth"/>10%</label></fieldset><svg aria-label="两端点间围绕水平直线的示意走廊" class="diagram" role="img" viewbox="0 0 500 160">
+<g class="buildings"><rect height="41" width="55" x="103" y="29"></rect><rect height="37" width="65" x="214" y="101"></rect><rect height="28" width="78" x="332" y="45"></rect></g>
+<rect class="area" height="30" id="corridor-area" width="460" x="20" y="65"></rect>
+<path class="baseline" d="M26 80H474"></path><circle cx="27" cy="80" fill="currentColor" r="5"></circle><circle cx="473" cy="80" fill="currentColor" r="5"></circle>
+</svg><div class="stat-grid"><div class="stat"><span>平均单位距离能耗</span><output id="corridor-energy">12.4 Wh/km</output></div><div class="stat"><span>原文风场推断耗时</span><output id="corridor-time">3 秒</output></div></div><details class="chart-data"><summary>查看图表数据</summary><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>走廊宽度</th>
+<th>平均单位距离能耗</th>
+<th>原文风场推断耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全区域</td>
+<td>12.5 Wh/km</td>
+<td>15 秒</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>12.4 Wh/km</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>12.4 Wh/km</td>
+<td>3 秒</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>12.4 Wh/km</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div></details><figcaption>走廊为示意绘制，数值来自原文 Table 2 的城市区域 A 实验。</figcaption></figure>
+<p>这种方法本质上是一种<strong>基于任务需求的局部计算策略</strong>。</p>
+<p>但走廊也不能无限缩小。如果建筑物将走廊阻断，无人机又受到最高飞行高度限制，就可能无法找到可行路径。原文也发现 10% 宽度的走廊会增加规划失败的情况。</p>
+<h4>6.4 困难四：如何将三维风场引入能耗模型？</h4>
+<p>这是文章与运筹优化联系最紧密的部分。</p>
+<p>首先区分地速与空速：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>𝐯</mi><mrow><mi>a</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>𝐯</mi><mi>i</mi></msub><mo>−</mo><mi>𝐰</mi><mo>(</mo><msub><mi>𝐱</mi><mi>i</mi></msub><mo>)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol v_{a,i}
+=
+\boldsymbol v_i-\boldsymbol w(\boldsymbol x_i)</annotation></semantics></math></div>
+<p>其中：</p>
+<ul>
+<li><math><semantics><mrow><msub><mi>𝐯</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\boldsymbol v_i</annotation></semantics></math>：无人机相对于地面的速度；</li>
+<li><math><semantics><mrow><mi>𝐰</mi><mo>(</mo><msub><mi>𝐱</mi><mi>i</mi></msub><mo>)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol w(\boldsymbol x_i)</annotation></semantics></math>：当前位置的风速矢量；</li>
+<li><math><semantics><mrow><msub><mi>𝐯</mi><mrow><mi>a</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol v_{a,i}</annotation></semantics></math>：无人机相对于空气的速度。</li>
+</ul>
+<figure class="widget" id="airspeed"><div class="widget-controls"><div><div class="range-label"><label for="ground-speed">无人机地速</label><output for="ground-speed" id="ground-value">12 m/s</output></div><input id="ground-speed" max="20" min="8" step="1" type="range" value="12"/></div><div><div class="range-label"><label for="along-wind">沿飞行方向的风速</label><output for="along-wind" id="along-value">-4 m/s（逆风）</output></div><input id="along-wind" max="8" min="-8" step="1" type="range" value="-4"/></div></div>
+<svg aria-label="沿飞行方向的风速，绿色箭头指向顺风或逆风方向" class="diagram" role="img" viewbox="0 0 500 78">
+<path class="baseline" d="M34 50H466"></path><path class="flow" d="M250 50L182 50" id="along-arrow"></path>
+<circle class="point" cx="250" cy="50" id="along-origin" opacity="0" r="4"></circle>
+<text x="40" y="32">逆风</text><text text-anchor="middle" x="250" y="32">无风</text><text text-anchor="end" x="456" y="32">顺风</text>
+</svg>
+<div class="stat-grid"><div class="stat"><span>相对空速</span><output id="airspeed-result">16 m/s</output></div><div class="stat"><span>阻力相对于无风时</span><output id="drag-result">1.78 倍</output></div></div><figcaption>一维简化示例；保持其他阻力参数不变，不代表总能耗变化倍数。</figcaption></figure>
+<p>作者进一步构建空气阻力模型：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>𝐃</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>ρ</mi><msub><mi>C</mi><mi>d</mi></msub><msub><mi>A</mi><mi>f</mi></msub><mo>‖</mo><msub><mi>𝐯</mi><mrow><mi>a</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>‖</mo><msub><mi>𝐯</mi><mrow><mi>a</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\boldsymbol D_i=
+-\frac12\rho C_d A_f
+\|\boldsymbol v_{a,i}\|\boldsymbol v_{a,i}</annotation></semantics></math></div>
+<p>再根据牛顿第二定律计算无人机所需推力：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>𝐓</mi><mi>i</mi></msub><mo>=</mo><mi>m</mi><msub><mi>𝐚</mi><mi>i</mi></msub><mo>−</mo><mi>m</mi><mi>𝐠</mi><mo>−</mo><msub><mi>𝐃</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\boldsymbol T_i
+=m\boldsymbol a_i-m\boldsymbol g-\boldsymbol D_i</annotation></semantics></math></div>
+<p>无人机的功率被分解为三个部分：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><munder><munder><mrow><msup><msub><mi>𝐓</mi><mi>i</mi></msub><mo>⊤</mo></msup><msub><mi>𝐯</mi><mrow><mi>a</mi><mo>,</mo><mi>i</mi></mrow></msub></mrow><mo>⏟</mo></munder><mtext>有效机械功率</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi>P</mi><mtext>ind</mtext></msub></mrow><mo>⏟</mo></munder><mtext>诱导功率</mtext></munder><mo>+</mo><munder><munder><mrow><msub><mi>P</mi><mtext>prof</mtext></msub></mrow><mo>⏟</mo></munder><mtext>桨叶剖面功率</mtext></munder></mrow><annotation encoding="application/x-tex">P_i=
+\underbrace{\boldsymbol T_i^\top
+\boldsymbol v_{a,i}}_{\text{有效机械功率}}
++\underbrace{P_{\mathrm{ind}}}_{\text{诱导功率}}
++\underbrace{P_{\mathrm{prof}}}_{\text{桨叶剖面功率}}</annotation></semantics></math></div>
+<p>最后，通过梯形积分计算整个任务的总能耗：</p>
+<div class="equation"><math display="block"><semantics><mrow><mi>E</mi><mo>(</mo><mi>τ</mi><mo>;</mo><mi>𝐰</mi><mo>)</mo><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>2</mn></mrow></msubsup><mfrac><mrow><msub><mi>P</mi><mi>i</mi></msub><mo>+</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mn>2</mn></mfrac><mi>Δ</mi><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E(\tau;\boldsymbol w)=
+\sum_{i=0}^{N-2}
+\frac{P_i+P_{i+1}}{2}\Delta t_i</annotation></semantics></math></div>
+<p>这种模型能够同时考虑速度、风场、加速度及高度变化对无人机能耗的影响。</p>
+<p>相比直接设置一个固定的 Wh/km 能耗系数，其物理意义明显更强。</p>
+<h4>6.5 作者如何求解轨迹优化问题？</h4>
+<p>作者采用 RRT + NLP 的两阶段求解方法。</p>
+<p>RRT（Rapidly-exploring Random Tree）是快速探索随机树算法，NLP（Nonlinear Programming）是非线性规划。</p>
+<figure class="widget" id="rrt"><div class="pair"><div><h5>第一阶段：RRT</h5><svg aria-label="RRT 探索的可行路径及分支" class="diagram" role="img" viewbox="0 0 240 112">
+<g class="buildings"><rect height="54" width="35" x="85" y="30"></rect><rect height="40" width="29" x="148" y="51"></rect></g>
+<path class="baseline" d="M20 80L56 70L64 22L104 16L136 33L192 17L221 45M56 70l17 26m31-80 16 8m72-7 17 9"></path>
+<path class="route" d="M20 80L56 70L64 22L104 16L136 33L192 17L221 45"></path>
+</svg><p>搜索多条无碰撞的初始路径，不要求能耗最小。</p></div><div><h5>第二阶段：NLP</h5><svg aria-label="NLP 连续优化后平滑的轨迹" class="diagram" role="img" viewbox="0 0 240 112">
+<g class="buildings"><rect height="54" width="35" x="85" y="30"></rect><rect height="40" width="29" x="148" y="51"></rect></g>
+<path class="baseline" d="M20 80L56 70L64 22L104 16L136 33L192 17L221 45"></path>
+<path class="route" d="M20 80C66 73 51 10 105 17S172 14 194 25L221 45"></path>
+</svg><p>连续调整轨迹节点、速度与时间，使总能耗降低。</p></div></div></figure>
+<p>两阶段求解过程示意，非原文实验轨迹。</p>
+<p>其数学模型的主要组成如下。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型要素</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标函数</td>
+<td>最小化整个任务的飞行能耗</td>
+</tr>
+<tr>
+<td>决策变量</td>
+<td>三维位置、速度、加速度、时间步长</td>
+</tr>
+<tr>
+<td>起终点约束</td>
+<td>必须从指定起点到达终点</td>
+</tr>
+<tr>
+<td>运动学约束</td>
+<td>保证位置、速度、加速度之间的一致性</td>
+</tr>
+<tr>
+<td>避障约束</td>
+<td>与建筑物保持安全距离</td>
+</tr>
+<tr>
+<td>高度约束</td>
+<td>在允许的飞行高度内运行</td>
+</tr>
+<tr>
+<td>空速约束</td>
+<td>不超过无人机最大允许空速</td>
+</tr>
+<tr>
+<td>加速度约束</td>
+<td>不超过最大允许加速度</td>
+</tr>
+<tr>
+<td>推力约束</td>
+<td>不超过最大可用推力</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个任务生成 10 条 RRT 初始路径，分别进行非线性优化，再选择能耗最低的一条。</p>
+<p><strong>这不是精确求解算法。</strong> 多初始解能够减轻连续非线性优化陷入局部最优的问题，但不能保证获得全局最优解。</p>
+<h3 id="chapter-7">七、实验数据来源是什么？是否开源？</h3>
+<p>这部分对你后续开展低空无人机研究尤其有价值。</p>
+<h4>7.1 城市建筑与风场数据来源</h4>
+<p>作者使用真实城市的建筑几何数据，并利用 CityFFD 生成对应的三维风场仿真数据。</p>
+<p>CityFFD 是一种基于 GPU 的城市流体动力学仿真工具，结合快速流体动力学方法和大涡模拟（LES，Large Eddy Simulation），用于计算城市建筑物影响下的气流。</p>
+<p>按照修订版附录的数据说明：</p>
+<figure class="widget" id="initial-split"><div class="stat-grid"><div class="stat"><span>训练区域</span><strong>23</strong><small>Urban blocks</small></div><div class="stat"><span>验证区域</span><strong>3</strong><small>Urban blocks</small></div><div class="stat"><span>未见区域</span><strong>7</strong><small>Urban blocks</small></div></div></figure>
+<p>其中用于主要轨迹规划实验的五个城市区域为：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>城市</th>
+<th>研究范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>中国香港</td>
+<td>1.2 km × 1.2 km</td>
+</tr>
+<tr>
+<td>B</td>
+<td>蒙特利尔</td>
+<td>1.2 km × 1.2 km</td>
+</tr>
+<tr>
+<td>C</td>
+<td>墨尔本</td>
+<td>1.2 km × 1.2 km</td>
+</tr>
+<tr>
+<td>D</td>
+<td>悉尼</td>
+<td>1.2 km × 1.2 km</td>
+</tr>
+<tr>
+<td>E</td>
+<td>大阪</td>
+<td>3 km × 3 km</td>
+</tr>
+</tbody>
+</table></div>
+<p>风场仿真及预测模型的主要参数如下：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水平空间分辨率</td>
+<td>4 m × 4 m</td>
+</tr>
+<tr>
+<td>垂直空间分辨率</td>
+<td>1.5 m</td>
+</tr>
+<tr>
+<td>参考背景风速</td>
+<td>4 m/s</td>
+</tr>
+<tr>
+<td>参考风速高度</td>
+<td>10 m</td>
+</tr>
+<tr>
+<td>测试背景风速</td>
+<td>2、4、8 m/s</td>
+</tr>
+<tr>
+<td>来流风剖面幂指数</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>FNO 输入子块</td>
+<td>45 × 45 × 45 网格</td>
+</tr>
+<tr>
+<td>CFD 仿真时间步长</td>
+<td>0.5 s</td>
+</tr>
+<tr>
+<td>CFD 仿真步数</td>
+<td>20,000</td>
+</tr>
+<tr>
+<td>FNO Fourier 层数</td>
+<td>4</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA V100 32 GB</td>
+</tr>
+<tr>
+<td>模型训练时间</td>
+<td>约7 GPU小时</td>
+</tr>
+</tbody>
+</table></div>
+<p>数据来源及参数见修订版 Appendix E、Table 7 和 Appendix I。 <a href="https://arxiv.org/html/2609.36056v2">论文全文</a></p>
+<h4>7.2 数据和代码是否开源？</h4>
+<p>作者提供了以下公开资源入口：</p>
+<figure class="widget" id="resources">
+<ul class="resource-list">
+<li><strong>CityFFD-UrbanMicroclimate</strong><p>真实城市建筑几何与 CFD 风场数据集</p><a href="https://huggingface.co/datasets/UMBE-LAB/CityFFD-UrbanMicroclimate">Hugging Face 数据集</a></li>
+<li><strong>GeoWind2Plan</strong><p>论文对应代码及复现资源</p><a href="https://github.com/DUAL-Xiao/GeoWind2Plan/">GitHub 项目</a></li>
+<li><strong>GeoWind2Plan Demo</strong><p>交互式项目演示</p><a href="https://geowind2plan.com/">进入项目网站</a></li>
+</ul>
+</figure>
+<p>我认为这个数据集的价值甚至不亚于文章本身。你之前关注过真实城市三维风场数据的获取问题，这个数据集可以作为后续研究中构建风场感知型无人机运行场景的候选数据源。</p>
+<p>不过需要明确：<strong>这些风场是基于真实城市建筑生成的仿真数据，不是真实城市风场的直接观测数据。</strong> 作者声明公开了代码及数据，我尚未逐项运行代码验证复现的完整性。</p>
+<h3 id="chapter-8">八、文章的实验设计与主要结果</h3>
+<h4>8.1 对比实验如何设计？</h4>
+<p>我比较认可作者的对比实验设计。四种方法使用相同的能耗模型、轨迹优化算法和运行约束，只改变规划阶段所使用的风场信息。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>规划阶段使用的风场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wind-agnostic</td>
+<td>假设无风</td>
+</tr>
+<tr>
+<td>Profile wind</td>
+<td>仅考虑风速随高度变化</td>
+</tr>
+<tr>
+<td>GeoWind2Plan</td>
+<td>神经算子预测的三维风场</td>
+</tr>
+<tr>
+<td>Ground truth</td>
+<td>高保真 CFD 三维风场</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后，所有方法获得的飞行轨迹，统一放入高保真 CFD 风场进行能耗评估。</p>
+<p>这样可以相对公平地分析：性能提升究竟来自风场预测，还是来自优化算法本身。</p>
+<h4>8.2 节能效果怎么样？</h4>
+<figure class="widget" id="savings"><h4>相比不考虑风场的规划方法</h4><svg aria-label="顺风、逆风及侧风能耗节省比例，可选择柱条查看数值" class="diagram" id="savings-plot" viewbox="0 0 520 220">
+<line class="chart-grid" x1="50" x2="493" y1="177.0" y2="177.0"></line><text text-anchor="end" x="42" y="181.0">0%</text>
+<line class="chart-grid" x1="50" x2="493" y1="143.0" y2="143.0"></line><text text-anchor="end" x="42" y="147.0">4%</text>
+<line class="chart-grid" x1="50" x2="493" y1="109.0" y2="109.0"></line><text text-anchor="end" x="42" y="113.0">8%</text>
+<line class="chart-grid" x1="50" x2="493" y1="75.0" y2="75.0"></line><text text-anchor="end" x="42" y="79.0">12%</text>
+<line class="chart-grid" x1="50" x2="493" y1="41.0" y2="41.0"></line><text text-anchor="end" x="42" y="45.0">16%</text>
+<g aria-label="顺风任务节能率 6.9%" aria-pressed="false" data-label="顺风任务" data-value="6.9%" role="button" tabindex="0">
+<rect class="chart-bar" height="58.650000000000006" rx="4" width="64" x="104" y="118.35"></rect>
+<text text-anchor="middle" x="136" y="110.35">6.9%</text><text text-anchor="middle" x="136" y="203">顺风</text>
+</g>
+<g aria-label="逆风任务节能率 12.7%" aria-pressed="false" data-label="逆风任务" data-value="12.7%" role="button" tabindex="0">
+<rect class="chart-bar" height="107.94999999999999" rx="4" width="64" x="238" y="69.05000000000001"></rect>
+<text text-anchor="middle" x="270" y="61.05000000000001">12.7%</text><text text-anchor="middle" x="270" y="203">逆风</text>
+</g>
+<g aria-label="侧风任务节能率 4.5%" aria-pressed="false" data-label="侧风任务" data-value="4.5%" role="button" tabindex="0">
+<rect class="chart-bar" height="38.25" rx="4" width="64" x="371" y="138.75"></rect>
+<text text-anchor="middle" x="403" y="130.75">4.5%</text><text text-anchor="middle" x="403" y="203">侧风</text>
+</g>
+</svg><output class="chart-selection" id="savings-result">顺风任务：6.9%</output><details class="chart-data"><summary>查看图表数据</summary><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>GeoWind2Plan 节能率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>顺风任务</td>
+<td>6.9%</td>
+</tr>
+<tr>
+<td>逆风任务</td>
+<td>12.7%</td>
+</tr>
+<tr>
+<td>侧风任务</td>
+<td>4.5%</td>
+</tr>
+</tbody>
+</table></div></details><figcaption>原文四个标准城市区域 A–D 的平均实验结果。</figcaption></figure>
+<p>其中逆风场景的收益最为明显。</p>
+<p>以城市区域 A、背景风速 8 m/s、逆风飞行为例：</p>
+<figure class="widget" id="energy"><h4>不同规划方法的单位距离能耗</h4><p class="caption">单位：Wh/km，越低越好</p><div class="bars" id="energy-bars"><button aria-pressed="false" data-label="不考虑风场" data-value="21.5 Wh/km" type="button"><span>不考虑风场</span><span aria-hidden="true" class="track"><span class="bar" style="width:89.583%"></span></span><strong>21.5 Wh/km</strong></button><button aria-pressed="false" data-label="垂直风速剖面" data-value="18.1 Wh/km" type="button"><span>垂直风速剖面</span><span aria-hidden="true" class="track"><span class="bar" style="width:75.417%"></span></span><strong>18.1 Wh/km</strong></button><button aria-pressed="false" data-label="GeoWind2Plan" data-value="16.4 Wh/km" type="button"><span>GeoWind2Plan</span><span aria-hidden="true" class="track"><span class="bar" style="width:68.333%"></span></span><strong>16.4 Wh/km</strong></button><button aria-pressed="false" data-label="CFD 参考规划" data-value="15.2 Wh/km" type="button"><span>CFD 参考规划</span><span aria-hidden="true" class="track"><span class="bar" style="width:63.333%"></span></span><strong>15.2 Wh/km</strong></button></div><output class="chart-selection" id="energy-result">不考虑风场：21.5 Wh/km</output><figcaption>来源：原文 Table 1。</figcaption></figure>
+<p>说明随着风速增加，忽略风场所造成的能耗损失会更加明显。</p>
+<h4>8.3 无人机究竟如何利用风场节能？</h4>
+<p>Figure 3 是我认为整篇文章最值得仔细阅读的结果图之一。</p>
+<p>作者发现，在不同风向条件下，无人机会主动调整飞行高度和速度。</p>
+<figure class="widget" id="flight"><div class="pair"><div><h5>顺风：倾向于飞得更高、更快</h5><svg aria-label="顺风轨迹较高" class="diagram" role="img" viewbox="0 0 240 100">
+<g class="buildings"><rect height="28" width="30" x="72" y="72"></rect><rect height="39" width="36" x="128" y="61"></rect></g>
+<path class="route" d="M12 55Q106 -13 228 54"></path>
+</svg><p>利用较高空域的有利风速，缩短飞行时间。</p></div><div><h5>逆风：倾向于飞得更低、更慢</h5><svg aria-label="逆风轨迹较低，经过建筑遮挡区" class="diagram" role="img" viewbox="0 0 240 100">
+<g class="buildings"><rect height="36" width="30" x="72" y="64"></rect><rect height="39" width="36" x="128" y="61"></rect></g>
+<path class="route" d="M12 42Q86 59 153 58T228 43"></path>
+</svg><p>利用建筑物遮挡，降低相对空速与阻力。</p></div></div><figcaption>根据 Figure 3 结论绘制的侧视示意图，不是论文原始轨迹。</figcaption></figure>
+<p>例如城市区域 A，背景风速 4 m/s，起终点高度 75 m 时：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>顺风</th>
+<th>逆风</th>
+<th>侧风</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GeoWind2Plan 平均高度</td>
+<td>110.7 m</td>
+<td>62.8 m</td>
+<td>80.4 m</td>
+</tr>
+<tr>
+<td>无风规划平均高度</td>
+<td>87.7 m</td>
+<td>87.9 m</td>
+<td>87.4 m</td>
+</tr>
+<tr>
+<td>GeoWind2Plan 平均地速</td>
+<td>15.95 m/s</td>
+<td>12.78 m/s</td>
+<td>13.75 m/s</td>
+</tr>
+<tr>
+<td>无风规划平均地速</td>
+<td>13.52 m/s</td>
+<td>13.56 m/s</td>
+<td>13.54 m/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>值得注意的是，顺风条件下作者并不一定追求空气阻力最低，而是通过缩短飞行时间降低总能耗。这是因为多旋翼无人机即使保持悬停，也会持续消耗能量。 <a href="https://arxiv.org/html/2609.36056v2">原文 §3.3</a></p>
+<h4>8.4 计算效率</h4>
+<figure class="widget" id="timing"><h4>不同环节的计算耗时</h4><div class="stat-grid"><div class="stat"><span>传统 CFD</span><strong>约8小时</strong></div><div class="stat"><span>局部风场推断</span><strong>约3秒</strong></div></div><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FNO 全区域预测</td>
+<td>15 s</td>
+</tr>
+<tr>
+<td>20% 走廊风场预测</td>
+<td>3 s</td>
+</tr>
+<tr>
+<td>单次 RRT + NLP</td>
+<td>约2 s</td>
+</tr>
+<tr>
+<td>10 次轨迹优化（串行）</td>
+<td>约20 s</td>
+</tr>
+<tr>
+<td>10 次轨迹优化（10核并行）</td>
+<td>约2 s</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>但是不能简单地将其理解为整个系统仅需要 3 秒。</p>
+<p>3 秒是局部风场构建时间，后续还需要进行轨迹优化。另外，建筑几何特征需要提前计算，神经算子也需要离线训练。</p>
+<p>论文的优势是将大量计算工作从在线阶段转移到了离线阶段，而不是彻底消除了这些计算成本。</p>
+<h3 id="chapter-9">九、这篇文章真正的创新点是什么？</h3>
+<p>如果从比较苛刻的审稿人角度评价，我会将其创新点分成以下几个等级。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>创新点</th>
+<th>创新程度</th>
+<th>我的判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>风向坐标变换与风速适应</td>
+<td>高</td>
+<td>利用物理性质降低训练数据需求</td>
+</tr>
+<tr>
+<td>任务走廊局部风场预测</td>
+<td>较高</td>
+<td>针对下游任务减少预测计算量</td>
+</tr>
+<tr>
+<td>决策导向的风场预测框架</td>
+<td>较高</td>
+<td>将预测价值落实到实际优化目标</td>
+</tr>
+<tr>
+<td>三维路径与速度联合优化</td>
+<td>中等</td>
+<td>有实际价值，但并非全新问题</td>
+</tr>
+<tr>
+<td>无人机能耗模型</td>
+<td>中等</td>
+<td>物理模型的推导和集成</td>
+</tr>
+<tr>
+<td>FNO 神经算子</td>
+<td>较低</td>
+<td>基于已有神经算子方法</td>
+</tr>
+<tr>
+<td>RRT + 非线性规划</td>
+<td>较低</td>
+<td>两类成熟算法的组合</td>
+</tr>
+</tbody>
+</table></div>
+<p>特别是 FNO 和 MDDF，其技术基础来自作者团队之前的研究 Flume-FNO，而不是这篇论文首次提出的。</p>
+<p>相关前序论文：</p>
+<p><a href="https://arxiv.org/abs/2503.19708">Flume-FNO: Data-efficient and scalable prediction of 3D wind and temperature fields in unseen urban morphologies</a></p>
+<p><strong>如果只能选择一个最重要的创新点，我会选择利用风向旋转协变性与平均风场相似性，实现低数据需求、跨风向和风速的城市三维风场预测。</strong></p>
+<p>它不仅是算法速度的改进，而且改变了训练数据的构造方式，从源头降低了风场代理模型的开发成本。</p>
+<p>不过，还需要区分两个概念：</p>
+<ul>
+<li>Decision-oriented prediction：以决策效果作为预测模型的评价标准。</li>
+<li>Decision-focused learning：将下游优化损失直接嵌入预测模型的训练过程。</li>
+</ul>
+<p>本文采用的主要是前者。其神经算子仍然使用风速预测 RMSE 进行训练，并没有真正将轨迹能耗作为神经网络的训练损失。</p>
+<p>因此，这是一篇具有决策导向思想的 Predict-then-Optimize 论文，但不宜直接称为端到端的 Decision-focused Learning 论文。</p>
+<h3 id="chapter-10">十、批判性评价：如果我是审稿人，会质疑哪些地方？</h3>
+<h4>10.1 文章并没有真正实现时变风场预测</h4>
+<p>这是我认为最重要的局限。</p>
+<p>文章的风场实际上是：</p>
+<div class="equation"><math display="block"><semantics><mrow><mi>𝐰</mi><mo>=</mo><mi>𝐰</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol w=\boldsymbol w(x,y,z)</annotation></semantics></math></div>
+<p>而不是：</p>
+<div class="equation"><math display="block"><semantics><mrow><mi>𝐰</mi><mo>=</mo><mi>𝐰</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>,</mo><mi>t</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">\boldsymbol w=\boldsymbol w(x,y,z,t)</annotation></semantics></math></div>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>风场特性</th>
+<th>本文是否考虑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水平空间风速变化</td>
+<td>考虑</td>
+</tr>
+<tr>
+<td>垂直空间风速变化</td>
+<td>考虑</td>
+</tr>
+<tr>
+<td>不同位置的风向变化</td>
+<td>考虑</td>
+</tr>
+<tr>
+<td>建筑物遮挡及尾流的平均效应</td>
+<td>考虑</td>
+</tr>
+<tr>
+<td>飞行期间背景风速变化</td>
+<td>未考虑</td>
+</tr>
+<tr>
+<td>飞行期间背景风向变化</td>
+<td>未考虑</td>
+</tr>
+<tr>
+<td>瞬时阵风</td>
+<td>未考虑</td>
+</tr>
+<tr>
+<td>湍流引起的飞行风险</td>
+<td>未考虑</td>
+</tr>
+<tr>
+<td>执行任务过程中的动态重规划</td>
+<td>未实现</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以文章标题中的 Mission-Time 不应该被理解成预测未来每一分钟风场如何变化。</p>
+<p>它实际表达的是：<strong>在无人机任务需要规划时，快速生成当前背景风条件下的三维平均风场。</strong></p>
+<p>这一局限作者也在附录中明确承认。</p>
+<h4>10.2 没有真实无人机飞行实验</h4>
+<p>论文使用高保真 CFD 风场作为参考风场，通过物理能耗模型评价飞行轨迹。</p>
+<p>其验证链条实际上是：</p>
+<figure class="widget" id="evaluation"><ol class="steps flow-order"><li><strong>真实城市建筑数据</strong></li><li><strong>CFD 仿真风场</strong></li><li><strong>FNO 风场预测</strong></li><li><strong>轨迹优化</strong></li><li><strong>CFD 风场下的理论能耗评估</strong></li></ol></figure>
+<p>而没有完成真实无人机实际飞行、测量电池功耗，再与理论结果对比的验证过程。</p>
+<p>因此，逆风节能 12.7% 只能理解为在其仿真环境和能耗模型下的节能收益，不能直接宣称在现实运行中一定能节省 12.7% 的电量。</p>
+<h4>10.3 风速线性缩放的假设存在适用范围</h4>
+<p>作者在参考风速 4 m/s 下训练模型，并通过比例缩放适应其他背景风速。</p>
+<p>但实际风场还可能受到温度、地形、大气稳定度、热浮力和湍流结构变化的影响。</p>
+<p>虽然作者在 2 m/s 和 8 m/s 条件下进行了验证，也补充了不同风向实验，但这仍不足以证明该方法能够适应任意复杂气象条件。</p>
+<h4>10.4 能耗最优不代表运行安全</h4>
+<p>逆风情况下，模型倾向于让无人机降低飞行高度，并利用建筑物的遮挡效应。</p>
+<p>但从真实低空运行角度来看，建筑物背后的尾流区域可能同时存在较强湍流、风切变以及复杂气动扰动。</p>
+<p>平均风速较低，不代表无人机运行风险较低。</p>
+<p>这是文章中非常值得继续研究的科学问题：</p>
+<p><strong>节能路径和安全路径之间是否存在冲突？</strong></p>
+<p>如果在现有模型中引入湍流风险，可以进一步构建如下多目标优化问题：</p>
+<div class="equation"><math display="block"><semantics><mrow><mo movablelimits="true">min</mo><mo>(</mo><mi>E</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>,</mo><mi>R</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>,</mo><mi>T</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>)</mo></mrow><annotation encoding="application/x-tex">\min\quad
+\left(E(\tau),R(\tau),T(\tau)\right)</annotation></semantics></math></div>
+<p>其中 <math><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math> 为能耗，<math><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math> 为飞行风险，<math><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> 为任务时间。</p>
+<p>也可以采用风险约束形式：</p>
+<div class="equation"><math display="block"><semantics><mrow><mtable columnalign="left left"><mtr><mtd><msub><mo movablelimits="true">min</mo><mi>τ</mi></msub></mtd><mtd><mi>E</mi><mo>(</mo><mi>τ</mi><mo>)</mo></mtd></mtr><mtr><mtd><mtext>s.t.</mtext></mtd><mtd><mi>R</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>≤</mo><msub><mi>R</mi><mtext>max</mtext></msub></mtd></mtr><mtr><mtd></mtd><mtd><mi>T</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>≤</mo><msub><mi>T</mi><mtext>max</mtext></msub></mtd></mtr></mtable></mrow><annotation encoding="application/x-tex">\begin{aligned}
+\min_\tau\quad &amp;E(\tau)\\
+\text{s.t.}\quad &amp;R(\tau)\leq R_{\max}\\
+&amp;T(\tau)\leq T_{\max}
+\end{aligned}</annotation></semantics></math></div>
+<p>我更倾向于后一种方式，因为安全要求通常不应该通过任意权重与节能收益相互抵消。</p>
+<h4>10.5 缺少大规模多无人机运行研究</h4>
+<p>原文解决的本质上是单架无人机、单个起终点之间的连续轨迹规划问题。</p>
+<p>它并未考虑多无人机冲突、空域容量、订单分配、配送时间窗、电池 SoC、充换电设施和能源库存。</p>
+<p>因此，对于单机轨迹优化而言，这篇论文已经建立了一个比较完整的框架；但对于城市低空交通系统的运行管理而言，它仍然只是一个底层技术模块。</p>
+<h3 id="chapter-11">十一、这篇文章对你的博士研究有什么启发？</h3>
+<p>结合你目前关注的城市低空共享无人机服务系统、电池资源配置和充换电调度，我不建议你直接重复这篇文章的风场预测研究，而是可以将其预测结果作为上层运筹优化的输入。</p>
+<h4>11.1 将风场预测转换为航路能耗矩阵</h4>
+<p>传统无人机物流研究通常假设：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>α</mi><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{ij}=\alpha d_{ij}</annotation></semantics></math></div>
+<p>即节点 <math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math> 到节点 <math><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math> 的能耗只与距离有关。</p>
+<p>借助这篇论文的方法，可以将其扩展为：</p>
+<div class="equation"><math display="block"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>k</mi><mo>)</mo><mo>=</mo><msub><mo movablelimits="true">min</mo><mrow><mi>τ</mi><mo>∈</mo><msub><mi>𝒯</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></msub><mi>E</mi><mo>(</mo><mi>τ</mi><mo>;</mo><msub><mover accent="true"><mi>𝐰</mi><mo>^</mo></mover><mi>t</mi></msub><mo>,</mo><mi>q</mi><mo>,</mo><mi>k</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">E_{ij}(t,q,k)=
+\min_{\tau\in\mathcal T_{ij}}
+E(\tau;\widehat{\boldsymbol w}_t,q,k)</annotation></semantics></math></div>
+<p>其中 <math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math> 是出发时刻，<math><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> 是载重，<math><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> 是无人机类型。这里的时变背景风、载重和机型扩展是我提出的后续研究设想，不是本文已经完成的工作。</p>
+<p>假设有四个无人机物流站点，传统距离矩阵可能是对称的，但考虑风场之后的能耗矩阵通常是非对称的。</p>
+<figure class="widget" id="matrix"><h4>考虑风场的能耗矩阵示例</h4><p class="caption">假设数据，单位 Wh</p><div class="table-wrap" tabindex="0"><table class="matrix">
+<thead>
+<tr>
+<th></th>
+<th><strong>A</strong></th>
+<th><strong>B</strong></th>
+<th><strong>C</strong></th>
+<th><strong>D</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>—</td>
+<td class="highlight">12</td>
+<td>18</td>
+<td>25</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td class="highlight">17</td>
+<td>—</td>
+<td>14</td>
+<td>19</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>23</td>
+<td>11</td>
+<td>—</td>
+<td>13</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>32</td>
+<td>24</td>
+<td>18</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div><figcaption>A→B 与 B→A 的距离相同，但因为风向不同，能耗分别为 12 Wh 和 17 Wh。</figcaption></figure>
+<p>这种非对称、随气象条件变化的能耗矩阵可以直接嵌入 VRP、任务分配、机队调度及充换电优化问题。</p>
+<h4>11.2 将风场引起的能耗变化传递至能源库存优化</h4>
+<figure class="widget" id="research-pipeline"><ol class="steps flow-order"><li><strong>城市三维风场预测</strong><span>GeoWind2Plan 或其改进模型</span></li><li><strong>时变航路能耗与飞行时间预测</strong><span>构建非对称能耗矩阵</span></li><li><strong>无人机任务分配与路径优化</strong><span>需求、载重、时间窗、SoC约束</span></li><li><strong>各站点未来换电需求预测</strong></li><li><strong>电池库存与充换电资源调度</strong><span>充电容量、库存分配、电池补给</span></li><li><strong>共享服务系统滚动协同优化</strong></li></ol></figure>
+<p>面向你的博士研究方向提出的拓展框架，非原文研究内容。</p>
+<p>这里有一个很有价值的研究逻辑：风场影响无人机能耗，能耗影响无人机剩余电量，剩余电量影响换电需求，换电需求影响各站点电池库存，电池库存又会反过来约束无人机任务分配。</p>
+<p>相比单纯研究考虑风场的路径优化，这种跨层耦合问题更符合你的运筹优化研究定位。</p>
+<h4>11.3 后续值得研究的五个 Idea</h4>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>研究方向</th>
+<th>科研价值</th>
+<th>与你的方向匹配度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时变风场下的无人机任务分配与路径优化</td>
+<td>高</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>风场感知的无人机电池库存与换电调度</td>
+<td>高</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>风场预测误差下的鲁棒无人机调度</td>
+<td>高</td>
+<td>很高</td>
+</tr>
+<tr>
+<td>考虑湍流风险的节能飞行路径优化</td>
+<td>高</td>
+<td>中等</td>
+</tr>
+<tr>
+<td>决策损失驱动的风场预测与优化联合训练</td>
+<td>高</td>
+<td>较高</td>
+</tr>
+</tbody>
+</table></div>
+<p>其中我最推荐第二个方向：</p>
+<p><strong>Wind-aware Joint Optimization of UAV Mission Assignment and Battery Swapping Resources in Urban Low-Altitude Logistics Systems</strong></p>
+<p>即：面向城市低空物流系统的风场感知型无人机任务分配与换电资源联合优化。</p>
+<p>既可以利用本文已有的风场预测技术，又能将主要创新集中在你擅长的运筹建模、资源配置及优化算法上。</p>
+<h3 id="chapter-12">十二、哪些部分最值得精读？</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>阅读顺序</th>
+<th>原文章节</th>
+<th>阅读重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Section 2.1</td>
+<td>问题定义与预测—优化关系</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Section 2.2</td>
+<td>风向转换、风速适应、局部预测</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Section 2.3</td>
+<td>三维风场如何进入能耗函数</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Section 2.4</td>
+<td>连续轨迹优化数学模型</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Section 3.3、Figure 3</td>
+<td>节能的内在机制</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Table 7 及数据附录</td>
+<td>城市三维风场数据集</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Appendix H</td>
+<td>风场适应的物理依据与适用边界</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Limitations</td>
+<td>未解决的研究问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>阅读说明：本次分析结合了 arXiv 可检索全文与 11 月 7 日修订版文本。修订版增加了一些实验及附录内容，部分附录编号与早期版本不同，应以最新版为准。PDF 页面渲染未能成功获取，因此以上示意图均为我根据方法绘制，而非原文截图。</p>
+<h3 id="chapter-13">十三、综合评价</h3>
+<figure class="widget" id="ratings"><div class="rating-list"><div class="rating"><span>研究问题价值</span><meter aria-label="研究问题价值" max="10" min="0" value="9"></meter><strong>9/10</strong></div><div class="rating"><span>方法创新性</span><meter aria-label="方法创新性" max="10" min="0" value="8.5"></meter><strong>8.5/10</strong></div><div class="rating"><span>数学建模深度</span><meter aria-label="数学建模深度" max="10" min="0" value="7.5"></meter><strong>7.5/10</strong></div><div class="rating"><span>实验验证充分性</span><meter aria-label="实验验证充分性" max="10" min="0" value="7.5"></meter><strong>7.5/10</strong></div><div class="rating"><span>实际运行验证</span><meter aria-label="实际运行验证" max="10" min="0" value="5"></meter><strong>5/10</strong></div><div class="rating"><span>数据与代码开放价值</span><meter aria-label="数据与代码开放价值" max="10" min="0" value="9"></meter><strong>9/10</strong></div><div class="rating"><span>对你的博士研究参考价值</span><meter aria-label="对你的博士研究参考价值" max="10" min="0" value="9.5"></meter><strong>9.5/10</strong></div></div><figcaption>个人科研阅读评价，并非官方评分。</figcaption></figure>
+<p>总体而言，这篇文章的价值不在于提出了一个特别复杂的路径规划算法，而在于解决了风场信息难以快速获取这一上游瓶颈，并证明了预测结果能够改善下游优化决策。</p>
+<p>对于人工智能研究者，其核心贡献是物理性质引导的神经算子泛化和任务局部化预测。</p>
+<p>对于运筹优化研究者，其核心价值则是提供了一种快速获得高分辨率城市风场及非均匀航路能耗信息的方法。</p>
+<p><strong>我建议将这篇文章及其开源数据集列入你博士阶段的重点参考文献，尤其关注如何将单机节能轨迹规划进一步扩展至多无人机任务调度、能源资源配置和充换电协同优化。</strong></p>
+        </article>
+        <p class="source-note">引用核对 · arXiv v2 在附录 E 介绍神经算子，在附录 F 推导能耗模型，走廊宽度对比见 §3.4 表 3。 <a href="https://arxiv.org/html/2609.36056v2">查看 v2 全文</a></p>
+      </section>
+
+      <section class="turn follow-up" id="follow-up" aria-labelledby="follow-heading">
+        <h2 class="turn-title" id="follow-heading">不懂就问</h2>
+        <div class="prompt">
+          <span class="prompt-author">User</span>
+          <div class="bubble">
+            <a class="attachment" href="block-split-prompt.png" data-image aria-label="查看区域划分截图原图"><img src="block-split-prompt.png" width="760" height="170" alt="训练区域 23、验证区域 3、未见区域 7，单位为 Urban blocks"></a>
+            <p id="follow-prompt">这个具体为什么这么分，不同区域的意义是什么</p>
+          </div>
+          <button class="copy-prompt" type="button" data-copy="#follow-prompt" hidden>复制提示词</button>
+        </div>
+        <div class="answer-label"><span class="answer-mark" aria-hidden="true"></span>Agent</div>
+        <article class="answer" aria-label="追问完整回答">
+          <p>这里的 23 个训练区域（Training blocks）、3 个验证区域（Validation blocks）和 7 个未见区域（Unseen blocks），本质上对应机器学习中的<strong>训练集、验证集和独立测试集</strong>。</p>
+<p>但这篇文章有一个特别值得注意的地方：作者不是简单地将风场数据中的空间网格点随机划分为训练集和测试集，而是按照不同的城市建筑区域进行划分。</p>
+<p>这样做的核心目的是验证：<strong>模型能否根据从未见过的建筑布局，预测该区域的三维风场，而不仅仅是记住已经学习过的城市风场。</strong></p>
+<h3>1. 什么叫一个 Urban block？</h3>
+<p>这里的 Urban block 并不是指一栋建筑物，也不是指一个完整的城市，而是从真实城市中选取的一块包含多栋建筑物的三维空间区域。</p>
+<p>原文 Table 7 共列出了来自11个城市的33个区域，其中：</p>
+<ul>
+<li>31个标准区域：1.2 km × 1.2 km；</li>
+<li>2个大规模区域：3 km × 3 km，分别位于大阪和东京；</li>
+<li>每个区域都有对应的三维建筑几何数据和 CFD 仿真风场数据。 <a href="https://arxiv.org/html/2609.36056v2">原文表 7</a></li>
+</ul>
+<figure class="widget" id="block-split"><h4>33个独立城市区域的数据划分示意</h4><div class="stat-grid"><div class="stat"><span>训练区域</span><strong>23个</strong><small>69.7%</small></div><div class="stat"><span>验证区域</span><strong>3个</strong><small>9.1%</small></div><div class="stat"><span>未见区域</span><strong>7个</strong><small>21.2%</small></div></div><fieldset class="options"><legend>突出显示区域用途</legend><label><input checked="" name="split-group" type="radio" value="all"/>全部</label><label><input name="split-group" type="radio" value="training"/>训练</label><label><input name="split-group" type="radio" value="validation"/>验证</label><label><input name="split-group" type="radio" value="unseen"/>未见</label></fieldset><div aria-hidden="true" class="block-grid" id="split-grid"></div><output class="chart-selection" id="split-result">全部区域 · 33 个街区</output><figcaption>建筑布局为模拟绘制。</figcaption></figure>
+<p>这33个区域的建筑密度、建筑高度、建筑布局和街道结构均存在差异，因此对应的局部风场也不同。</p>
+<h3>2. 三种区域分别有什么作用？</h3>
+<h4>2.1 训练区域（23个）：让模型学习风场形成规律</h4>
+<p>对于这23个区域，作者已经提前使用 CityFFD 进行了 CFD 仿真。</p>
+<p>因此，每个区域都拥有两类数据：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入 X</td>
+<td>建筑占用信息、SDF、MDDF、空间坐标</td>
+</tr>
+<tr>
+<td>标签 Y</td>
+<td>CFD 仿真得到的三维风速矢量</td>
+</tr>
+<tr>
+<td>学习模型</td>
+<td>FNO 傅里叶神经算子</td>
+</tr>
+<tr>
+<td>损失函数</td>
+<td>RMSE</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="widget" id="fno-training"><ol class="steps flow-order"><li><strong>建筑几何</strong><span>输入 X</span></li><li><strong>FNO</strong></li><li><strong>预测风场</strong><span>输出 Ŷ</span></li><li><strong>与 CFD 风场标签 Y 比较</strong><span>计算预测误差 RMSE</span></li><li><strong>反向传播，更新 FNO 网络参数</strong></li></ol></figure>
+<p>通过反复训练，模型逐渐学习建筑物的高度、距离、遮挡关系等因素对风场的影响。</p>
+<p>其目标不是记住香港某个位置的风速为多少，而是学习具有一定普适性的建筑几何与风场之间的映射关系。</p>
+<h4>2.2 验证区域（3个）：判断模型什么时候应该停止训练</h4>
+<p>原文明确说明，这3个验证区域<strong>仅用于 Early Stopping（早停机制）</strong>。</p>
+<p>假设训练过程中出现如下情况：</p>
+<figure class="widget" id="early-stopping"><h4>训练集误差与验证集误差</h4><div class="widget-controls"><div><div class="range-label"><label for="epoch">训练轮数</label><output for="epoch" id="epoch-value">Epoch 50</output></div><input id="epoch" max="90" min="0" step="10" type="range" value="50"/></div></div>
+<svg aria-label="训练集误差持续降低，验证集误差在第 50 轮最低，滑块可选择训练轮数" class="diagram" id="loss-chart" role="img" viewbox="0 0 520 230">
+<g id="loss-axes"></g><line class="axis-cursor" id="loss-cursor" y1="40" y2="190"></line>
+<polyline class="train" id="train-line" points="54,55 102,103.75 150,126.25 198,142 246,154 294,163 342,169 390,173.5 438,176.5 486,178.75"></polyline>
+<polyline class="val" id="val-line" points="54,43.75 102,91 150,113.5 198,129.25 246,137.5 294,141.25 342,137.5 390,127.75 438,116.5 486,107.5"></polyline>
+<circle class="train-dot" id="train-point" r="5"></circle><circle class="val-dot" id="val-point" r="5"></circle>
+</svg>
+<div class="legend"><span><i aria-hidden="true" class="swatch"></i>训练集误差</span><span><i aria-hidden="true" class="swatch green"></i>验证集误差</span></div><div class="stat-grid"><div class="stat"><span>训练集误差</span><output for="epoch" id="train-result">0.36 m/s</output></div><div class="stat"><span>验证集误差</span><output for="epoch" id="validation-result">0.65 m/s</output></div></div><details class="chart-data"><summary>查看图表数据</summary><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Epoch</th>
+<th>训练集误差（m/s）</th>
+<th>验证集误差（m/s）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.8</td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.15</td>
+<td>1.32</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0.85</td>
+<td>1.02</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.64</td>
+<td>0.81</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0.48</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0.36</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.28</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>70</td>
+<td>0.22</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>80</td>
+<td>0.18</td>
+<td>0.98</td>
+</tr>
+<tr>
+<td>90</td>
+<td>0.15</td>
+<td>1.1</td>
+</tr>
+</tbody>
+</table></div></details><figcaption>横轴为训练轮数 Epoch，纵轴为预测误差。假设数据，非论文实际训练曲线。</figcaption></figure>
+<hr/>
+<p><strong>最佳模型保存位置</strong></p>
+<p>验证集误差最低时</p>
+<p><strong>Epoch 50</strong></p>
+<p>可以看到：</p>
+<ul>
+<li>训练集误差一直下降；</li>
+<li>验证集误差先下降，随后上升；</li>
+<li>继续训练虽然能够提高模型对训练区域的拟合能力，却可能降低其对新区域的预测能力。</li>
+</ul>
+<p>这就是过拟合（Overfitting）。</p>
+<p>通过验证区域，作者可以选择泛化表现更好的模型参数，而不是盲目增加训练轮数。</p>
+<p>需要注意，验证集虽然不直接参与反向传播和参数更新，但会间接影响最终模型的选择，因此仍然不能作为完全独立的测试集。</p>
+<h4>2.3 未见区域（7个）：验证模型真正的泛化能力</h4>
+<p>这7个区域的建筑数据和 CFD 数据均不参与训练和早停。</p>
+<p>当模型训练完成后，作者向模型输入一个完全没有学习过的区域的建筑几何，让模型直接预测三维风场，再与事先计算好的 CFD 风场进行比较。</p>
+<p>除此之外，作者还选取其中5个区域进行主要的风场与无人机轨迹规划实验。</p>
+<p>这一步才是检验文章核心贡献是否成立的关键。</p>
+<h3>3. 具体是哪些城市区域？</h3>
+<p>根据原文第23页 Table 7，我将全部33个区域按照城市重新整理如下。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市</th>
+<th>训练区域</th>
+<th>验证区域</th>
+<th>未见区域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>香港</td>
+<td>9</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>墨尔本</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>悉尼</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>伦敦</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>内罗毕</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>多伦多</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>巴塞罗那</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>旧金山</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>东京</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>蒙特利尔</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>大阪</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>23</strong></td>
+<td><strong>3</strong></td>
+<td><strong>7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://arxiv.org/html/2609.36056v2">原文表 7</a></p>
+<p>其中，作者选取的5个主要实验区域如下：</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>区域</th>
+<th>建筑覆盖率</th>
+<th>平均建筑高度</th>
+<th>最高建筑高度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>香港 hkg13</td>
+<td>18%</td>
+<td>52.4 m</td>
+<td>144.0 m</td>
+</tr>
+<tr>
+<td>B</td>
+<td>蒙特利尔 mtr01</td>
+<td>23%</td>
+<td>35.9 m</td>
+<td>202.5 m</td>
+</tr>
+<tr>
+<td>C</td>
+<td>墨尔本 mel02</td>
+<td>36%</td>
+<td>22.5 m</td>
+<td>193.5 m</td>
+</tr>
+<tr>
+<td>D</td>
+<td>悉尼 syd02</td>
+<td>34%</td>
+<td>39.6 m</td>
+<td>240.0 m</td>
+</tr>
+<tr>
+<td>E</td>
+<td>大阪 osa01</td>
+<td>27%</td>
+<td>33.0 m</td>
+<td>169.5 m</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="widget" id="block-heights"><h4>五个实验区域的建筑高度</h4><fieldset class="options"><legend>建筑高度指标</legend><label><input checked="" name="height-metric" type="radio" value="both"/>全部</label><label><input name="height-metric" type="radio" value="mean"/>平均建筑高度</label><label><input name="height-metric" type="radio" value="max"/>最高建筑高度</label></fieldset><div class="bars" id="height-bars"></div><output class="chart-selection" id="height-result">A 香港 · 平均建筑高度：52.4 m</output><details class="chart-data"><summary>查看图表数据</summary><div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>平均建筑高度（m）</th>
+<th>最高建筑高度（m）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 香港</td>
+<td>52.4</td>
+<td>144</td>
+</tr>
+<tr>
+<td>B 蒙特利尔</td>
+<td>35.9</td>
+<td>202.5</td>
+</tr>
+<tr>
+<td>C 墨尔本</td>
+<td>22.5</td>
+<td>193.5</td>
+</tr>
+<tr>
+<td>D 悉尼</td>
+<td>39.6</td>
+<td>240</td>
+</tr>
+<tr>
+<td>E 大阪</td>
+<td>33</td>
+<td>169.5</td>
+</tr>
+</tbody>
+</table></div></details></figure>
+<p>这5个区域实际上可以检验三种不同层面的泛化能力。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>泛化类型</th>
+<th>对应区域</th>
+<th>实验意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同城市跨区域泛化</td>
+<td>A、C、D</td>
+<td>城市曾出现在训练集中，但具体建筑布局没有见过</td>
+</tr>
+<tr>
+<td>跨城市泛化</td>
+<td>B、E</td>
+<td>整个城市都没有出现在训练集中</td>
+</tr>
+<tr>
+<td>跨空间尺度泛化</td>
+<td>E</td>
+<td>检验模型是否能够应用于更大面积的城市区域</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里尤其值得关注的是蒙特利尔和大阪。因为作者没有使用这两个城市的任何区域进行训练，所以其测试结果能够提供更有说服力的跨城市泛化证据。</p>
+<h3>4. 只有23个区域作为训练集，数据量是不是太少了？</h3>
+<p>这个问题需要区分 <strong>Block（城市区域）</strong> 和 <strong>Patch（局部三维子块）</strong>。</p>
+<p>作者并不是将一个城市区域作为一个训练样本，而是将每个区域划分为大量局部三维子块。</p>
+<p>原文采用的网格分辨率为：</p>
+<div class="equation"><math display="block"><semantics><mrow><mn>4</mn><mtext> m</mtext><mo>×</mo><mn>4</mn><mtext> m</mtext><mo>×</mo><mn>1.5</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">4\text{ m}\times4\text{ m}\times1.5\text{ m}</annotation></semantics></math></div>
+<p>每个训练子块包含：</p>
+<div class="equation"><math display="block"><semantics><mrow><mn>45</mn><mo>×</mo><mn>45</mn><mo>×</mo><mn>45</mn></mrow><annotation encoding="application/x-tex">45\times45\times45</annotation></semantics></math></div>
+<p>个网格单元，对应约：</p>
+<div class="equation"><math display="block"><semantics><mrow><mn>180</mn><mtext> m</mtext><mo>×</mo><mn>180</mn><mtext> m</mtext><mo>×</mo><mn>67.5</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">180\text{ m}\times180\text{ m}\times67.5\text{ m}</annotation></semantics></math></div>
+<h4>局部训练样本提取示意</h4>
+<figure class="widget" id="patch"><div class="widget-controls"><div><div class="range-label"><label for="patch-x">子块水平位置 X</label><output for="patch-x" id="patch-x-value">45</output></div><input id="patch-x" max="100" min="0" step="1" type="range" value="45"/><div aria-hidden="true" class="ticks"><span>0</span><span>100</span></div></div><div><div class="range-label"><label for="patch-y">子块水平位置 Y</label><output for="patch-y" id="patch-y-value">40</output></div><input id="patch-y" max="100" min="0" step="1" type="range" value="40"/><div aria-hidden="true" class="ticks"><span>0</span><span>100</span></div></div></div><svg aria-label="完整城市区域中的训练子块水平位置示意" class="diagram patch-map" role="img" viewbox="0 0 300 300">
+<defs><pattern height="25" id="patch-grid" patternunits="userSpaceOnUse" width="25"><path d="M25 0H0V25" fill="none" stroke="#c9d8de"></path></pattern></defs>
+<rect fill="url(#patch-grid)" height="300" width="300"></rect>
+<g class="buildings"><rect height="39" width="48" x="25" y="30"></rect><rect height="51" width="31" x="129" y="33"></rect><rect height="48" width="61" x="205" y="89"></rect><rect height="61" width="46" x="56" y="155"></rect><rect height="40" width="58" x="164" y="184"></rect><rect height="47" width="31" x="240" y="225"></rect></g>
+<rect class="area" height="45" id="patch-box" width="45" x="114.75" y="102"></rect>
+</svg><div class="stat-grid"><div class="stat"><span>完整区域水平面积</span><strong>1.44 km²</strong></div><div class="stat"><span>单个子块水平面积</span><strong>0.0324 km²</strong></div></div><figcaption>拖动滑块模拟不同位置的训练子块提取过程，仅展示水平投影。实际训练还包含垂直方向的采样。</figcaption></figure>
+<p>作者在训练过程中随机抽取不同空间位置的局部子块，并将该子块的建筑特征作为输入、对应的 CFD 风场作为标签。 <a href="https://arxiv.org/html/2609.36056v2">原文附录 E</a></p>
+<p>因此，23个城市区域实际上可以生成大量训练样本。</p>
+<p>但也要注意，来自同一个区域的不同子块之间仍然具有较强的空间相关性。即使提取了几十万个 Patch，也不能认为等价于拥有几十万个独立城市区域。</p>
+<h3>5. 为什么不直接将所有子块按照70%、10%、20%随机划分？</h3>
+<p>这是本文实验设计中一个非常值得借鉴的地方。</p>
+<figure class="widget split-comparison" id="split-comparison">
+  <div>
+    <h4>方案一：按子块随机划分</h4>
+    <svg class="diagram" viewBox="0 0 240 105" role="img" aria-label="一个城市区域内的训练子块与测试子块重叠">
+      <rect x="25" y="12" width="190" height="79" rx="5" fill="#fff" stroke="#b5c7e0"></rect>
+      <rect x="62" y="26" width="65" height="45" rx="3" fill="#87b4f7aa" stroke="#244eaf"></rect>
+      <rect x="101" y="40" width="65" height="44" rx="3" fill="#70c7b0aa" stroke="#087f73"></rect>
+    </svg>
+    <p>同一城市区域内的相邻子块可能同时进入训练集和测试集。</p>
+    <p class="caption">存在空间数据泄漏风险</p>
+  </div>
+  <div>
+    <h4>方案二：按完整区域划分</h4>
+    <svg class="diagram" viewBox="0 0 240 105" role="img" aria-label="训练集、验证集和测试集分属不同区域">
+      <rect x="15" y="15" width="61" height="70" rx="4" fill="#d9eaff" stroke="#244eaf"></rect>
+      <rect x="89" y="15" width="61" height="70" rx="4" fill="#fff0d7" stroke="#9a5b17"></rect>
+      <rect x="163" y="15" width="61" height="70" rx="4" fill="#dcf4ec" stroke="#087f73"></rect>
+      <text x="45.5" y="55" text-anchor="middle">训练集</text><text x="119.5" y="55" text-anchor="middle">验证集</text><text x="193.5" y="55" text-anchor="middle">测试集</text>
+    </svg>
+    <p>一个区域的所有子块只能属于同一个数据集。</p>
+    <p class="caption">更严格的空间泛化检验</p>
+  </div>
+</figure>
+<p>假设训练集中有一栋大楼东侧的风场数据，而测试集中恰好包含这栋大楼东侧向外平移4 m后的风场数据。</p>
+<p>由于两个局部子块可能存在大量重叠，模型即使没有真正学习风场的形成规律，也可能获得很低的测试误差。</p>
+<p>这种现象属于 Spatial Data Leakage（空间数据泄漏）。</p>
+<p>而本文采用的区域级划分，可以避免训练集与测试集共享同一个区域的建筑几何和 CFD 数据。</p>
+<p><strong>作者真正希望证明的是：即使给模型一座陌生城市的建筑地图，它也能够在不重新进行 CFD 仿真的情况下，快速预测该区域的三维风场。</strong></p>
+<h3>6. 为什么恰好是23、3、7？这个划分是否合理？</h3>
+<p>需要客观区分作者的实验设计和我们的推断。</p>
+<p>原文说明了三类区域的具体用途及其相互独立性，但没有详细论证为什么必须采用23、3、7这一数量组合，也没有证明这一比例是最优的。</p>
+<p>从机器学习角度来看，接近70%、10%、20%的划分是合理的，但仍存在一定不足。</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>设计</th>
+<th>我的评价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按完整区域划分</td>
+<td>非常合理，避免空间数据泄漏</td>
+</tr>
+<tr>
+<td>23个训练区域</td>
+<td>对局部子块学习而言可行，但独立建筑场景仍然有限</td>
+</tr>
+<tr>
+<td>3个验证区域</td>
+<td>可以用于早停，但验证场景偏少</td>
+</tr>
+<tr>
+<td>7个未见区域</td>
+<td>有助于检验泛化能力</td>
+</tr>
+<tr>
+<td>2个完全陌生城市</td>
+<td>有价值，但不足以证明全球城市普适性</td>
+</tr>
+<tr>
+<td>单次固定数据划分</td>
+<td>缺少不同划分下的性能稳定性分析</td>
+</tr>
+</tbody>
+</table></div>
+<p>另外，23个训练区域中，有9个来自香港，占训练区域数量的39.1%，存在一定的城市分布不均衡问题。</p>
+<p>如果我是审稿人，我还希望作者补充一种实验：</p>
+<p><strong>Leave-One-City-Out Cross-Validation（留一城市交叉验证）。</strong></p>
+<p>例如，每次完整留出一个城市作为测试集，使用其他城市的数据训练模型，轮流进行实验。这样可以更加系统地检验模型对不同城市形态的泛化能力。</p>
+<p>以上区域信息已根据原文 Table 7 的可检索全文核实；PDF 页面截图未能成功获取，示意图为解释原理而绘制。</p>
+<h3>7. 如果你想直接使用这个模型开展无人机优化研究</h3>
+<p>假设你未来想以深圳为例研究低空无人机物流，那么理想的应用方式是：</p>
+<p><strong>获取深圳三维建筑数据</strong></p>
+<p><strong>获取深圳背景风速与风向</strong></p>
+<p><strong>调用已训练的 FNO 模型</strong></p>
+<p><strong>预测深圳局部三维风场</strong></p>
+<p><strong>计算不同航线的飞行能耗</strong></p>
+<p><strong>无人机任务分配、路径规划与充换电优化</strong></p>
+<p>理论上，你不需要重新为深圳生成大量 CFD 数据并训练整个神经网络，这正是本文强调泛化能力的实际意义。</p>
+<p>当然，如果要将深圳风场预测结果用于严谨的科研实验，仍然建议选取几个典型区域进行 CFD 仿真或实测验证，以判断模型迁移后的预测精度。</p>
+<p><strong>所以，这篇文章的数据划分并不只是机器学习中的常规操作，而是直接服务于它的核心研究目标：实现对陌生城市建筑环境的快速风场预测。</strong></p>
+        </article>
+      </section>
+      <footer class="end"><a href="#page-top">回到顶部</a></footer>
+    </main>
+  </div>
+
+  <dialog id="image-viewer" aria-label="区域划分截图">
+    <form method="dialog"><button type="submit">关闭</button></form>
+    <img src="block-split-prompt.png" width="760" height="170" alt="训练区域 23、验证区域 3、未见区域 7，单位为 Urban blocks">
+  </dialog>
+</body>
+</html>
