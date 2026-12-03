@@ -26,7 +26,7 @@ Skill 本身是文档，无需安装依赖。读取 PDF、截图和网页取决�
 
 ## 使用示例 · GeoWind2Plan
 
-下载仓库后，用浏览器打开 [GeoWind2Plan 对话示例](examples/geowind2plan/index.html)，可阅读两轮完整对话、放大截图并操作图表。
+下载仓库后，用浏览器打开 [GeoWind2Plan 在线演示](https://harrych0o.github.io/low-altitude-paper-reader-skill-v2/examples/geowind2plan/)，可阅读两轮完整对话、放大截图并操作图表。
 
 ## 仓库结构
 
